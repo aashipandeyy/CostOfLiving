@@ -1,0 +1,177 @@
+/* Custom CSS */
+*,*::before,*::after{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: 'Merriweather Sans', sans-serif;
+}
+
+:root{
+    --colorD1: #112D4E;
+    --colorD2: #3F72AF;
+    --colorL1: #DBE2EF;
+    --colorL2: #F9F7F7;
+}
+
+body {
+    color: var(--colorL2);
+}
+
+.bg-custom-gradient{
+    background: radial-gradient(1200px 600px at 10% 10%, rgba(63,114,175,0.15), transparent 10%),
+                radial-gradient(1000px 500px at 90% 90%, rgba(17,45,78,0.20), transparent 10%),
+                linear-gradient(180deg, #0f1724, #071126 60%, #001021 100%);
+    min-height: 100vh;
+}
+
+/* tab highlight */
+#tab div.current-tab {
+    background-color: rgba(219, 226, 239, 0.12);
+    border-radius: 6px;
+}
+
+/* show/hide helpers (JS toggles these) */
+#grant-panel{ display:none; }
+#grant-panel.active{ display:flex; }
+#loading-panel{ display:none; }
+#loading-panel.active{ display:flex; }
+#info-panel{ display:none; }
+#info-panel.active{ display:flex; }
+#search-panel{ display:none; }
+#search-panel.active{ display:flex; }
+
+/* small card style */
+.card{
+    width: 30%;
+    max-width: 200px;
+    background-color: rgba(219, 226, 239, 0.15);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 6px 0;
+    align-items: center;
+    color: #E6EEF6;
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    background-color: rgba(219, 226, 239, 0.25);
+}
+
+.card img{ width: 40px; height: 40px; opacity:0.9; }
+.card p:first-of-type{ font-size: 0.95rem; font-weight: 600; text-transform: uppercase; }
+.card p:last-of-type{ font-size: 1rem; font-weight: 300; }
+
+/* Custom button styles */
+.btn-primary {
+    background-color: var(--colorD2);
+    color: white;
+    padding: 10px 30px;
+    border-radius: 5px;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background-color: var(--colorD1);
+    transform: translateY(-2px);
+}
+
+/* Input styling */
+.search-input {
+    width: calc(100% - 80px);
+    height: 40px;
+    padding: 0 20px;
+    background: rgba(219, 226, 239, 0.15);
+    border-radius: 10px;
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: var(--colorD2);
+    background: rgba(219, 226, 239, 0.25);
+}
+
+.search-input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+/* Search button */
+.search-btn {
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--colorD2);
+    transition: all 0.3s ease;
+}
+
+.search-btn:hover {
+    background: var(--colorD1);
+    transform: rotate(15deg);
+}
+
+/* Bar chart styling */
+.bar-container {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.08);
+    height: 12px;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.bar-fill {
+    height: 100%;
+    background: var(--colorD2);
+    border-radius: 6px;
+    transition: width 1s ease-out;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .card {
+        width: 45%;
+        margin-bottom: 15px;
+    }
+
+    .flex-wrap {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 480px) {
+    .card {
+        width: 100%;
+    }
+
+    h1 {
+        font-size: 1.5rem !important;
+    }
+}
+
+/* Animation for loading */
+@keyframes pulse {
+    0% { opacity: 0.6; }
+    50% { opacity: 1; }
+    100% { opacity: 0.6; }
+}
+
+.pulse {
+    animation: pulse 2s infinite;
+}
+
+/* Currency icon styling */
+.currency-icon {
+    font-size: 3.5rem;
+    margin: 15px 0;
+    color: var(--colorL1);
+}
